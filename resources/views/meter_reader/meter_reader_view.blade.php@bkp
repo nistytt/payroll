@@ -1,0 +1,658 @@
+@extends('layouts.app_sujanix')
+
+@section('content')
+<div class="_ad-body-main">
+
+    <!-- Admin Body Header -->
+    <!-- <div class="_adHead">
+        <h2 class="_ad-title">Employee master</h2>
+    </div> -->
+    <ul class="nav nav-tabs _d-tab">
+        <li><a data-toggle="tab" href="#personalDetails"  class="active">Personal Details</a></li>
+        <li><a data-toggle="tab" href="#extraDetails">Extra Details</a></li>
+    </ul>
+
+        <div class="_card">
+
+        <!-- Div : Begin -->
+        <div class="tab-content">
+            <!-- Tab : Cont 1  -->
+            <div id="personalDetails" class="tab-pane fade fade in active show">
+                <div class="_card-inner _p-0">
+                    <div class="_card-hdr">
+                        <p class="_card-title">Meter Reader Joining</p>
+                    </div>
+                    <div class="_card-body">
+                        <div class="row">
+                            @php
+                                // dd($errors->all());
+                                $office_project = $emp_dtls->office;
+                                // dd($office_project);
+                            @endphp
+                            <div class="col-lg-7 col-md-8">
+
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Project Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $office_project->emp_proj_name }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Office Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $office_project->emp_office_name }}
+                                    </div>
+                                </div>
+                                {{-- @dd(); --}}
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Designation</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $desig_name }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Employee ID</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+
+                                        {{ $emp_dtls->employee_uniq_id }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Employee Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+
+                                        {{ $emp_dtls->emp_name }}
+                                </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Gender</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+
+                                        {{-- {{ $emp_dtls->emp_gender == 'male' ? 'Male' : $emp_dtls->emp_gender == 'female' ? 'Female' : '' }} --}}
+                                        {{ ucfirst($emp_dtls->emp_gender) }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Pan Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+
+                                        {{$emp_dtls->emp_pan_number}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Aadhar Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+
+                                        {{ $emp_dtls->emp_aadhar_number }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Date Of Birth</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{-- <input type="text" data-provide="datepicker" data-date-format="dd-mm-yyyy" class="form-control" name="emp_dob" value="@if ($errors->any()){{ old('emp_dob') }}@elseif(isset($emp_list)){{$emp_list->emp_dob}}@endif" autocomplete="off"> --}}
+                                        {{ $emp_dtls->emp_dob }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Address Line 1</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                    {{-- <input type="text" class="form-control" name="emp_add_line_one" value="@if ($errors->any()){{ old('emp_add_line_one') }}@elseif(isset($emp_list)){{$emp_list->emp_add_line_one}}@endif"> --}}
+                                        {{ $emp_dtls->emp_add_line_one }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Address Line 2</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_add_line_two }}
+                                        {{-- <input type="text" class="form-control" name="emp_add_line_two" value="@if ($errors->any()){{ old('emp_add_line_two') }}@elseif(isset($emp_list)){{$emp_list->emp_add_line_two}}@endif"> --}}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tab : Cont 2  -->
+            <div id="extraDetails" class="tab-pane">
+                <div class="_card-inner _p-0">
+                    <div class="_card-hdr">
+                        <p class="_card-title">Meter Reader Details</p>
+                    </div>
+                    <div class="_card-body">
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Contact Mobile Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                    {{-- <input type="text" class="form-control" name="emp_contact_number" value="@if ($errors->any()){{ old('emp_contact_number') }}@elseif(isset($emp_list)){{$emp_list->emp_contact_number}}@endif"> --}}
+                                        {{ $emp_dtls->emp_contact_number }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Blood Group</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+
+                                        {{ $emp_dtls->emp_blood_group }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Email Id</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{-- <input type="email" class="form-control" name="emp_mail_id" value="@if ($errors->any()){{ old('emp_mail_id') }}@elseif(isset($emp_list)){{$emp_list->emp_mail_id}}@endif"> --}}
+                                        {{ $emp_dtls->emp_mail_id }}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="_card-hdr">
+                        <p class="_card-title">Bank Details</p>
+                    </div>
+                    <div class="_card-body">
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Is SBI Account Holder</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{-- <div class="_d-radioList">
+                                            <label class="_d-radio">
+                                                <input type="radio" name="is_sbi_account" value="yes" @if ($errors->any()){{ old('is_sbi_account') == 'yes' ? 'checked' : ''}}@elseif(isset($emp_list)){{$emp_list->is_sbi_account == 'yes' ? 'checked' : ''}}@endif> Yes
+                                                <span></span>
+                                            </label>
+                                            <label class="_d-radio">
+                                                <input type="radio" name="is_sbi_account" value="no" @if ($errors->any()){{ old('is_sbi_account') == 'no' ? 'checked' : ''}}@elseif(isset($emp_list)){{$emp_list->is_sbi_account == 'no' ? 'checked' : ''}}@endif> No
+                                                <span></span>
+                                            </label>
+                                        </div> --}}
+                                        {{ ucfirst($emp_dtls->is_sbi_account) }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                {{-- <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Image Of Passbook</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="file" class="form-control" name="emp_passbook_image" >
+                                    </div>
+                                </div> --}}
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Bank Account Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_bank_acc_number }}
+                                        {{-- <input type="text" class="form-control" name="emp_bank_acc_number" value="@if ($errors->any()){{ old('emp_bank_acc_number') }}@elseif(isset($emp_list)){{$emp_list->emp_bank_acc_number}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">IFSC Code</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_bank_ifsc_code }}
+                                        {{-- <input type="text" class="form-control" name="emp_bank_ifsc_code" value="@if ($errors->any()){{ old('emp_bank_ifsc_code') }}@elseif(isset($emp_list)){{$emp_list->emp_bank_ifsc_code}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Branch Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_bank_branch_name }}
+                                        {{-- <input type="text" class="form-control" name="emp_bank_branch_name" value="@if ($errors->any()){{ old('emp_bank_branch_name') }}@elseif(isset($emp_list)){{$emp_list->emp_bank_branch_name}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Name Of The Referance Person</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_ref_name }}
+                                        {{-- <input type="text" class="form-control" name="emp_ref_name" value="@if ($errors->any()){{ old('emp_ref_name') }}@elseif(isset($emp_list)){{$emp_list->emp_ref_name}}@endif">  --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Contact Of Referance Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_ref_number }}
+                                        {{-- <input type="text" class="form-control" name="emp_ref_number" value="@if ($errors->any()){{ old('emp_ref_number') }}@elseif(isset($emp_list)){{$emp_list->emp_ref_number}}@endif"> --}}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="_card-hdr">
+                        <p class="_card-title">Family Details</p>
+                    </div>
+                    <div class="_card-body">
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Father's Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_father_name }}
+                                        {{-- <input type="text" class="form-control" name="emp_father_name" value="@if ($errors->any()){{ old('emp_father_name') }}@elseif(isset($emp_list)){{$emp_list->emp_father_name}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Contact Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_father_number }}
+                                        {{-- <input type="text" class="form-control" name="emp_father_number" value="@if ($errors->any()){{ old('emp_father_number') }}@elseif(isset($emp_list)){{$emp_list->emp_father_number}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Occupation</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_father_occupation }}
+                                        {{-- <input type="text" class="form-control" name="emp_father_occupation" value="@if ($errors->any()){{ old('emp_father_occupation') }}@elseif(isset($emp_list)){{$emp_list->emp_father_occupation}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Mother's Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_mother_name }}
+                                        {{-- <input type="text" class="form-control" name="emp_mother_name" value="@if ($errors->any()){{ old('emp_mother_name') }}@elseif(isset($emp_list)){{$emp_list->emp_mother_name}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Contact Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_mother_number }}
+                                        {{-- <input type="text" class="form-control" name="emp_mother_number" value="@if ($errors->any()){{ old('emp_mother_number') }}@elseif(isset($emp_list)){{$emp_list->emp_mother_number}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Occupation</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_mother_occupation }}
+                                        {{-- <input type="text" class="form-control" name="emp_mother_occupation" value="@if ($errors->any()){{ old('emp_mother_occupation') }}@elseif(isset($emp_list)){{$emp_list->emp_mother_occupation}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Emergency Contact Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_emerg_name }}
+                                        {{-- <input type="text" class="form-control" name="emp_emerg_name" value="@if ($errors->any()){{ old('emp_emerg_name') }}@elseif(isset($emp_list)){{$emp_list->emp_emerg_name}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Relationship</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_emerg_rship }}
+                                        {{-- <input type="text" class="form-control" name="emp_emerg_rship" value="@if ($errors->any()){{ old('emp_emerg_rship') }}@elseif(isset($emp_list)){{$emp_list->emp_emerg_rship}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Mobile Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_emerg_number }}
+                                        {{-- <input type="text" class="form-control" name="emp_emerg_number" value="@if ($errors->any()){{ old('emp_emerg_number') }}@elseif(isset($emp_list)){{$emp_list->emp_emerg_number}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Email</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_emerg_email }}
+                                        {{-- <input type="text" class="form-control" name="emp_emerg_email" value="@if ($errors->any()){{ old('emp_emerg_email') }}@elseif(isset($emp_list)){{$emp_list->emp_emerg_email}}@endif"> --}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="_card-hdr">
+                        <p class="_card-title">Academic Details</p>
+                    </div>
+                    <div class="_card-body">
+                        <p class="_card-subtitle">Xth Details</p>
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Regular</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+
+                                        {{ ucfirst($emp_dtls->emp_tenth_regular) }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Institute Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_tenth_inst }}
+                                        {{-- <input type="text" class="form-control" name="emp_tenth_inst" value="@if ($errors->any()){{ old('emp_tenth_inst') }}@elseif(isset($emp_list)){{$emp_list->emp_tenth_inst}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Year Of Passing</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_tenth_year }}
+                                        {{-- <input type="text" class="form-control" name="emp_tenth_year" value="@if ($errors->any()){{ old('emp_tenth_year') }}@elseif(isset($emp_list)){{$emp_list->emp_tenth_year}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Percentage Details</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_tenth_percent }}
+                                        {{-- <input type="text" class="form-control" name="emp_tenth_percent" value="@if ($errors->any()){{ old('emp_tenth_percent') }}@elseif(isset($emp_list)){{$emp_list->emp_tenth_percent}}@endif"> --}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="_card-subtitle">XIIth Details</p>
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Regular</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+
+                                        {{ ucfirst($emp_dtls->emp_twelth_regular) }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Institute Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_twelth_inst }}
+                                        {{-- <input type="text" class="form-control" name="emp_twelth_inst" value="@if ($errors->any()){{ old('emp_twelth_inst') }}@elseif(isset($emp_list)){{$emp_list->emp_twelth_inst}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Year Of Passing</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_twelth_year }}
+                                        {{-- <input type="text" class="form-control" name="emp_twelth_year" value="@if ($errors->any()){{ old('emp_twelth_year') }}@elseif(isset($emp_list)){{$emp_list->emp_twelth_year}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Percentage Details</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_twelth_percent }}
+                                        {{-- <input type="text" class="form-control" name="emp_twelth_percent" value="@if ($errors->any()){{ old('emp_twelth_percent') }}@elseif(isset($emp_list)){{$emp_list->emp_twelth_percent}}@endif"> --}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="_card-subtitle">Bachelor Degree Details</p>
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Regular</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+
+                                        {{ ucfirst($emp_dtls->emp_degree_regular) }}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Institute Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_degree_inst }}
+                                        {{-- <input type="text" class="form-control" name="emp_degree_inst" value="@if ($errors->any()){{ old('emp_degree_inst') }}@elseif(isset($emp_list)){{$emp_list->emp_degree_inst}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Year Of Passing</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_degree_year }}
+                                        {{-- <input type="text" class="form-control" name="emp_degree_year" value="@if ($errors->any()){{ old('emp_degree_year') }}@elseif(isset($emp_list)){{$emp_list->emp_degree_year}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Percentage Details</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_degree_percent }}
+                                        {{-- <input type="text" class="form-control" name="emp_degree_percent" value="@if ($errors->any()){{ old('emp_degree_percent') }}@elseif(isset($emp_list)){{$emp_list->emp_degree_percent}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Additional Qualification</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_addnl_qual }}
+                                        {{-- <input type="text" class="form-control" name="emp_addnl_qual" value="@if ($errors->any()){{ old('emp_addnl_qual') }}@elseif(isset($emp_list)){{$emp_list->emp_addnl_qual}}@endif"> --}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="_card-subtitle">If Experienced</p>
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Name Of The Organization</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_exp_org_name }}
+                                        {{-- <input type="text" class="form-control" name="emp_exp_org_name" value="@if ($errors->any()){{ old('emp_exp_org_name') }}@elseif(isset($emp_list)){{$emp_list->emp_exp_org_name}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Address</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_exp_org_exp }}
+                                        {{-- <input type="text" class="form-control" name="emp_exp_org_exp" value="@if ($errors->any()){{ old('emp_exp_org_exp') }}@elseif(isset($emp_list)){{$emp_list->emp_exp_org_exp}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Designation Held</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_exp_desg }}
+                                        {{-- <input type="text" class="form-control" name="emp_exp_desg" value="@if ($errors->any()){{ old('emp_exp_desg') }}@elseif(isset($emp_list)){{$emp_list->emp_exp_desg}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Number Of Years Of Experience</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_exp_years }}
+                                        {{-- <input type="text" class="form-control" name="emp_exp_years" value="@if ($errors->any()){{ old('emp_exp_years') }}@elseif(isset($emp_list)){{$emp_list->emp_exp_years}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                {{-- <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Contact Person Number For Verification</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="">
+                                    </div>
+                                </div> --}}
+                            </div>
+                        </div>
+                        <p class="_card-subtitle">Professional Referances</p>
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_prof_ref_name }}
+                                        {{-- <input type="text" class="form-control" name="emp_prof_ref_name" value="@if ($errors->any()){{ old('emp_prof_ref_name') }}@elseif(isset($emp_list)){{$emp_list->emp_prof_ref_name}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Mobile Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_prof_ref_number }}
+                                        {{-- <input type="text" class="form-control" name="emp_prof_ref_number" value="@if ($errors->any()){{ old('emp_prof_ref_number') }}@elseif(isset($emp_list)){{$emp_list->emp_prof_ref_number}}@endif"> --}}
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Occupation</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        {{ $emp_dtls->emp_prof_ref_occup }}
+                                        {{-- <input type="text" class="form-control" name="emp_prof_ref_occup" value="@if ($errors->any()){{ old('emp_prof_ref_occup') }}@elseif(isset($emp_list)){{$emp_list->emp_prof_ref_occup}}@endif"> --}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   {{-- card body file upload div --}}
+                    {{-- form end 2 --}}
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-7 col-md-8">
+                <div class="from-group row">
+                    <div class="col-md-5"></div>
+                    <div class="col-md-7">
+                        <a href="{{ route('meter_reader.index') }}" class="btn _btn _btn-small">Back</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Div : Begin -->
+    {{-- </form> --}}
+    </div>
+</div>
+@endsection
+
+@push('scripts')
+<script>
+    // Add the following code if you want the name of the file appear on select
+    $(".custom-file-input").on("change", function() {
+    var fileName = $(this).val().split("\\").pop();
+    $(this).siblings(".custom-file-label").addClass("selected").html(fileName);
+    });
+</script>
+@endpush

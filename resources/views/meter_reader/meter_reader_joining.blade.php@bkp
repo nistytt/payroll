@@ -1,0 +1,1243 @@
+@extends('layouts.app_sujanix')
+
+@section('content')
+<div class="_ad-body-main">
+
+    <!-- Admin Body Header -->
+    <!-- <div class="_adHead">
+        <h2 class="_ad-title">Employee master</h2>
+    </div> -->
+    <ul class="nav nav-tabs _d-tab">
+        <li><a data-toggle="tab" href="#personalDetails"  class="active">Personal Details</a></li>
+        <li><a data-toggle="tab" href="#extraDetails">Extra Details</a></li>
+    </ul>
+    <form name="meter_reader_joining" action="{{ isset($emp_list) ? route('meter_reader.update',['meter_reader'=> $emp_list->emp_id]) : route('meter_reader.store')}}" method="POST" class="_card" enctype="multipart/form-data">
+       {{-- @method() --}}
+       @isset($emp_list)
+    <input type="hidden" name="_method" value="PUT">
+        @endisset
+        @csrf
+
+        <!-- Div : Begin -->
+        <div class="tab-content">
+            <!-- Tab : Cont 1  -->
+            <div id="personalDetails" class="tab-pane fade fade in active show">
+                <div class="_card-inner _p-0">
+                    <div class="_card-hdr">
+                        <p class="_card-title">Meter Reader Joining</p>
+                    </div>
+                    <div class="_card-body">
+                        <div class="row">
+                            @php
+                                // dd($errors->all());
+                            @endphp
+                            <div class="col-lg-7 col-md-8">
+                                @if ($errors->any())
+                                    <div class="alert alert-danger">
+                                        <ul>
+                                            @foreach ($errors->all() as $_error)
+                                                <li>{{ $_error }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                @endif
+                                <!-- Form Group  -->
+                                {{-- <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Office Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <select name="office_id" id="office_id" class="form-control" required>
+                                            <option value="">Select office</option>
+                                            @foreach($office_lists as $office_list)
+                                                <option value="{{ $office_list->emp_office_id }}" @if ($errors->any()){{ old('office_id') == $office_list->emp_office_id ? 'selected' : ''}}@elseif(isset($emp_list)){{ $emp_list->office_id == $office_list->emp_office_id ? 'selected' : '' }}@endif>{{ $office_list->emp_office_name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div> --}}
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Project Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <select name="proj_name" id="proj_name" class="form-control" required>
+                                            <option value="" data-id ="">Select Project</option>
+                                            @foreach($project_lists as $project_list)
+                                                <option value="{{ $project_list->emp_proj_name }}" data-id="{{ $project_list->emp_proj_name }}" @if ($errors->any()){{ old('proj_name') == $project_list->emp_proj_name ? 'selected' : ''}}@elseif(isset($emp_list)){{ $emp_list->office->emp_proj_name == $project_list->emp_proj_name? 'selected' : '' }}@endif >{{ $project_list->emp_proj_name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Office Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <select name="office_id" id="office_id" class="form-control js-example-basic-single">
+                                            {{-- <option value="" >Select office</option> --}}
+                                            {{-- @foreach($office_lists as $office_list)
+                                                <option value="{{ $office_list->emp_office_id }}" @if ($errors->any()){{ old('office_id') == $office_list->emp_office_id ? 'selected' : ''}}@elseif(isset($emp_list)){{ $emp_list->office_id == $office_list->emp_office_id ? 'selected' : '' }}@endif>{{ $office_list->emp_office_name }}</option>
+                                            @endforeach --}}
+
+                                            @if(isset($emp_list))
+                                                <option value="{{ $emp_list->office_id }}">{{ $emp_list->office->emp_office_name }}</option>
+                                            @else
+                                                <option value="" disabled selected>Select office</option>
+                                            @endif
+                                        </select>
+                                    </div>
+                                </div>
+
+                                 {{-- <!-- Form Group  -->
+                                 <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Zone Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <select name="zone_name" id="zone_name" class="form-control" required>
+                                            @if(isset($emp_list) && $emp_list->office_name != '')
+                                            <option value="{{ explode("-",$emp_list->office_name)[1] }}">{{ explode("-",$emp_list->office_name)[1] }}</option>
+                                            @else
+                                            <option value="">Select Zone</option>
+                                            @endif
+                                        </select>
+                                    </div>
+                                </div>
+                                 <!-- Form Group  -->
+                                 <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Circle Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <select name="circle_name" id="circle_name" class="form-control" required>
+                                            @if(isset($emp_list) && $emp_list->office_name != '')
+                                            <option value="{{ explode("-",$emp_list->office_name)[2] }}">{{ explode("-",$emp_list->office_name)[2] }}</option>
+                                            @else
+                                            <option value="">Select circle</option>
+                                            @endif
+                                        </select>
+                                    </div>
+                                </div>
+                                Form Group
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Division Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <select name="division_name" id="division_name" class="form-control" required>
+                                            @if(isset($emp_list) && $emp_list->office_name != '')
+                                            <option value="{{ explode("-",$emp_list->office_name)[3] }}">{{ explode("-",$emp_list->office_name)[3] }}</option>
+                                            @else
+                                            <option value="">Select division</option>
+                                            @endif
+                                        </select>
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Sub-division Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <select name="sub_division_name" id="sub_division_name" class="form-control" required>
+                                            @if(isset($emp_list) && $emp_list->office_name != '')
+                                            <option value="{{ explode("-",$emp_list->office_name)[4] }}">{{ explode("-",$emp_list->office_name)[4] }}</option>
+                                            @else
+                                            <option value="">Select sub-division</option>
+                                            @endif
+                                        </select>
+                                    </div>
+                                </div> --}}
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Designation</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <select name="desig_id" id="desig_id" class="form-control">
+                                            <option value="">Select designation</option>
+                                            @foreach ($designation_lists as $designation_list)
+                                                <option value="{{ $designation_list->desig_id }}" @if ($errors->any()){{ old('desig_id') == $designation_list->desig_id ? 'selected' : ''}}@elseif(isset($emp_list)){{ $emp_list->desig_id == $designation_list->desig_id ? 'selected' : '' }}@endif>{{ $designation_list->desig_name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Employee ID</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                    <input type="text" class="form-control" name="employee_uniq_id" value="@if ($errors->any()){{ old('employee_uniq_id') }}@elseif(isset($emp_list)){{$emp_list->employee_uniq_id}}@endif" required>
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Employee Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                    <input type="text" class="form-control" name="emp_name" value="@if ($errors->any()){{ old('emp_name') }}@elseif(isset($emp_list)){{$emp_list->emp_name}}@endif" required>
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Gender</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <div class="_d-radioList">
+                                            <label class="_d-radio">
+                                                <input type="radio" name="emp_gender" value="male" @if ($errors->any()){{ old('emp_gender') == 'male' ? 'checked' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_gender == 'male' ? 'checked' : ''}}@endif> Male
+                                                <span></span>
+                                            </label>
+                                            <label class="_d-radio">
+                                                <input type="radio" name="emp_gender" value="female" @if ($errors->any()){{ old('emp_gender') == 'female' ? 'checked' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_gender == 'female' ? 'checked' : ''}}@endif> Female
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Pan Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                    <input type="text" class="form-control" name="emp_pan_number" value="@if ($errors->any()){{ old('emp_pan_number') }}@elseif(isset($emp_list)){{$emp_list->emp_pan_number}}@endif" required>
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Aadhar Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_aadhar_number" value="@if ($errors->any()){{ old('emp_aadhar_number') }}@elseif(isset($emp_list)){{$emp_list->emp_aadhar_number}}@endif" required>
+
+                                        @error('emp_aadhar_number')
+                                            <span class="invalid-feedback" role="alert">
+                                                <strong>{{ $message }}</strong>
+                                            </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Date Of Birth</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" data-provide="datepicker" data-date-format="dd-mm-yyyy" class="form-control" name="emp_dob" value="@if ($errors->any()){{ old('emp_dob') }}@elseif(isset($emp_list)){{$emp_list->emp_dob}}@endif" autocomplete="off">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Address Line 1</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                    <input type="text" class="form-control" name="emp_add_line_one" value="@if ($errors->any()){{ old('emp_add_line_one') }}@elseif(isset($emp_list)){{$emp_list->emp_add_line_one}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Address Line 2</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_add_line_two" value="@if ($errors->any()){{ old('emp_add_line_two') }}@elseif(isset($emp_list)){{$emp_list->emp_add_line_two}}@endif">
+                                    </div>
+                                </div>
+                                {{-- <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Is This Current Address</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Current Address Line 1</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Current Address Line 2</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control">
+                                    </div>
+                                </div> --}}
+                                    {{--form end  --}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Tab : Cont 2  -->
+            <div id="extraDetails" class="tab-pane">
+                <div class="_card-inner _p-0">
+                    <div class="_card-hdr">
+                        <p class="_card-title">Meter Reader Details</p>
+                    </div>
+                    <div class="_card-body">
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Contact Mobile Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                    <input type="text" class="form-control" name="emp_contact_number" value="@if ($errors->any()){{ old('emp_contact_number') }}@elseif(isset($emp_list)){{$emp_list->emp_contact_number}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Blood Group</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <select name="emp_blood_group" id="emp_blood_group" class="form-control">
+                                            <option value="">Select blood group</option>
+                                            <option value="A+" @if ($errors->any()){{ old('emp_blood_group') == 'A+' ? 'selected' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_blood_group == 'A+' ? 'selected' : ''}}@endif>A+</option>
+                                            <option value="A-" @if ($errors->any()){{ old('emp_blood_group') == 'A-' ? 'selected' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_blood_group == 'A-' ? 'selected' : ''}}@endif>A-</option>
+                                            <option value="B+" @if ($errors->any()){{ old('emp_blood_group') == 'B+' ? 'selected' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_blood_group == 'B+' ? 'selected' : ''}}@endif>B+</option>
+                                            <option value="B-" @if ($errors->any()){{ old('emp_blood_group') == 'B-' ? 'selected' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_blood_group == 'AB-' ? 'selected' : ''}}@endif>B-</option>
+                                            <option value="O+" @if ($errors->any()){{ old('emp_blood_group') == 'O+' ? 'selected' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_blood_group == 'O+' ? 'selected' : ''}}@endif>O+</option>
+                                            <option value="O-" @if ($errors->any()){{ old('emp_blood_group') == 'O-' ? 'selected' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_blood_group == 'O-' ? 'selected' : ''}}@endif>O-</option>
+                                            <option value="AB+" @if ($errors->any()){{ old('emp_blood_group') == 'AB+' ? 'selected' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_blood_group == 'AB+' ? 'selected' : ''}}@endif>AB+</option>
+                                            <option value="AB-" @if ($errors->any()){{ old('emp_blood_group') == 'AB-' ? 'selected' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_blood_group == 'AB-' ? 'selected' : ''}}@endif>AB-</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Email Id</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="email" class="form-control" name="emp_mail_id" value="@if ($errors->any()){{ old('emp_mail_id') }}@elseif(isset($emp_list)){{$emp_list->emp_mail_id}}@endif">
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="_card-hdr">
+                        <p class="_card-title">Bank Details</p>
+                    </div>
+                    <div class="_card-body">
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Is SBI Account Holder</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <div class="_d-radioList">
+                                            <label class="_d-radio">
+                                                <input type="radio" name="is_sbi_account" value="yes" @if ($errors->any()){{ old('is_sbi_account') == 'yes' ? 'checked' : ''}}@elseif(isset($emp_list)){{$emp_list->is_sbi_account == 'yes' ? 'checked' : ''}}@endif> Yes
+                                                <span></span>
+                                            </label>
+                                            <label class="_d-radio">
+                                                <input type="radio" name="is_sbi_account" value="no" @if ($errors->any()){{ old('is_sbi_account') == 'no' ? 'checked' : ''}}@elseif(isset($emp_list)){{$emp_list->is_sbi_account == 'no' ? 'checked' : ''}}@endif> No
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Image Of Passbook</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="file" class="form-control" name="emp_passbook_image" >
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Bank Account Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_bank_acc_number" value="@if ($errors->any()){{ old('emp_bank_acc_number') }}@elseif(isset($emp_list)){{$emp_list->emp_bank_acc_number}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">IFSC Code</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_bank_ifsc_code" value="@if ($errors->any()){{ old('emp_bank_ifsc_code') }}@elseif(isset($emp_list)){{$emp_list->emp_bank_ifsc_code}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Branch Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_bank_branch_name" value="@if ($errors->any()){{ old('emp_bank_branch_name') }}@elseif(isset($emp_list)){{$emp_list->emp_bank_branch_name}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Name Of The Referance Person</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_ref_name" value="@if ($errors->any()){{ old('emp_ref_name') }}@elseif(isset($emp_list)){{$emp_list->emp_ref_name}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Contact Of Referance Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_ref_number" value="@if ($errors->any()){{ old('emp_ref_number') }}@elseif(isset($emp_list)){{$emp_list->emp_ref_number}}@endif">
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="_card-hdr">
+                        <p class="_card-title">Family Details</p>
+                    </div>
+                    <div class="_card-body">
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Father's Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_father_name" value="@if ($errors->any()){{ old('emp_father_name') }}@elseif(isset($emp_list)){{$emp_list->emp_father_name}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Contact Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_father_number" value="@if ($errors->any()){{ old('emp_father_number') }}@elseif(isset($emp_list)){{$emp_list->emp_father_number}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Occupation</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_father_occupation" value="@if ($errors->any()){{ old('emp_father_occupation') }}@elseif(isset($emp_list)){{$emp_list->emp_father_occupation}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Mother's Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_mother_name" value="@if ($errors->any()){{ old('emp_mother_name') }}@elseif(isset($emp_list)){{$emp_list->emp_mother_name}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Contact Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_mother_number" value="@if ($errors->any()){{ old('emp_mother_number') }}@elseif(isset($emp_list)){{$emp_list->emp_mother_number}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Occupation</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_mother_occupation" value="@if ($errors->any()){{ old('emp_mother_occupation') }}@elseif(isset($emp_list)){{$emp_list->emp_mother_occupation}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Emergency Contact Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_emerg_name" value="@if ($errors->any()){{ old('emp_emerg_name') }}@elseif(isset($emp_list)){{$emp_list->emp_emerg_name}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Relationship</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_emerg_rship" value="@if ($errors->any()){{ old('emp_emerg_rship') }}@elseif(isset($emp_list)){{$emp_list->emp_emerg_rship}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Mobile Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_emerg_number" value="@if ($errors->any()){{ old('emp_emerg_number') }}@elseif(isset($emp_list)){{$emp_list->emp_emerg_number}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Email</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_emerg_email" value="@if ($errors->any()){{ old('emp_emerg_email') }}@elseif(isset($emp_list)){{$emp_list->emp_emerg_email}}@endif">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="_card-hdr">
+                        <p class="_card-title">Academic Details</p>
+                    </div>
+                    <div class="_card-body">
+                        <p class="_card-subtitle">Xth Details</p>
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Regular</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <div class="_d-radioList">
+                                            <label class="_d-radio">
+                                                <input type="radio" name="emp_tenth_regular" value="yes" @if ($errors->any()){{ old('emp_tenth_regular') == 'yes' ? 'checked' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_tenth_regular == 'yes' ? 'checked' : ''}}@endif> Yes
+                                                <span></span>
+                                            </label>
+                                            <label class="_d-radio">
+                                                <input type="radio" name="emp_tenth_regular" value="no" @if ($errors->any()){{ old('emp_tenth_regular') == 'no' ? 'checked' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_tenth_regular == 'no' ? 'checked' : ''}}@endif> No
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Institute Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_tenth_inst" value="@if ($errors->any()){{ old('emp_tenth_inst') }}@elseif(isset($emp_list)){{$emp_list->emp_tenth_inst}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Year Of Passing</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_tenth_year" value="@if ($errors->any()){{ old('emp_tenth_year') }}@elseif(isset($emp_list)){{$emp_list->emp_tenth_year}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Percentage Details</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_tenth_percent" value="@if ($errors->any()){{ old('emp_tenth_percent') }}@elseif(isset($emp_list)){{$emp_list->emp_tenth_percent}}@endif">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="_card-subtitle">XIIth Details</p>
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Regular</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <div class="_d-radioList">
+                                            <label class="_d-radio">
+                                                <input type="radio" name="emp_twelth_regular" value="yes" @if ($errors->any()){{ old('emp_twelth_regular') == 'yes' ? 'checked' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_twelth_regular == 'yes' ? 'checked' : ''}}@endif> Yes
+                                                <span></span>
+                                            </label>
+                                            <label class="_d-radio">
+                                                <input type="radio" name="emp_twelth_regular" value="no" @if ($errors->any()){{ old('emp_twelth_regular') == 'no' ? 'checked' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_twelth_regular == 'no' ? 'checked' : ''}}@endif> No
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Institute Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_twelth_inst" value="@if ($errors->any()){{ old('emp_twelth_inst') }}@elseif(isset($emp_list)){{$emp_list->emp_twelth_inst}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Year Of Passing</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_twelth_year" value="@if ($errors->any()){{ old('emp_twelth_year') }}@elseif(isset($emp_list)){{$emp_list->emp_twelth_year}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Percentage Details</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_twelth_percent" value="@if ($errors->any()){{ old('emp_twelth_percent') }}@elseif(isset($emp_list)){{$emp_list->emp_twelth_percent}}@endif">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="_card-subtitle">Bachelor Degree Details</p>
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Regular</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <div class="_d-radioList">
+                                            <label class="_d-radio">
+                                                <input type="radio" name="emp_degree_regular" value="yes" @if ($errors->any()){{ old('emp_degree_regular') == 'yes' ? 'checked' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_degree_regular == 'yes' ? 'checked' : ''}}@endif> Yes
+                                                <span></span>
+                                            </label>
+                                            <label class="_d-radio">
+                                                <input type="radio" name="emp_degree_regular" value="no" @if ($errors->any()){{ old('emp_degree_regular') == 'no' ? 'checked' : ''}}@elseif(isset($emp_list)){{$emp_list->emp_degree_regular == 'no' ? 'checked' : ''}}@endif> No
+                                                <span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Institute Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_degree_inst" value="@if ($errors->any()){{ old('emp_degree_inst') }}@elseif(isset($emp_list)){{$emp_list->emp_degree_inst}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Year Of Passing</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_degree_year" value="@if ($errors->any()){{ old('emp_degree_year') }}@elseif(isset($emp_list)){{$emp_list->emp_degree_year}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Percentage Details</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_degree_percent" value="@if ($errors->any()){{ old('emp_degree_percent') }}@elseif(isset($emp_list)){{$emp_list->emp_degree_percent}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Additional Qualification</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_addnl_qual" value="@if ($errors->any()){{ old('emp_addnl_qual') }}@elseif(isset($emp_list)){{$emp_list->emp_addnl_qual}}@endif">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="_card-subtitle">If Experienced</p>
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Name Of The Organization</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_exp_org_name" value="@if ($errors->any()){{ old('emp_exp_org_name') }}@elseif(isset($emp_list)){{$emp_list->emp_exp_org_name}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Address</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_exp_org_exp" value="@if ($errors->any()){{ old('emp_exp_org_exp') }}@elseif(isset($emp_list)){{$emp_list->emp_exp_org_exp}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Designation Held</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_exp_desg" value="@if ($errors->any()){{ old('emp_exp_desg') }}@elseif(isset($emp_list)){{$emp_list->emp_exp_desg}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Number Of Years Of Experience</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_exp_years" value="@if ($errors->any()){{ old('emp_exp_years') }}@elseif(isset($emp_list)){{$emp_list->emp_exp_years}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                {{-- <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Contact Person Number For Verification</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="">
+                                    </div>
+                                </div> --}}
+                            </div>
+                        </div>
+                        <p class="_card-subtitle">Professional Referances</p>
+                        <div class="row">
+                            <div class="col-lg-7 col-md-8">
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Name</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_prof_ref_name" value="@if ($errors->any()){{ old('emp_prof_ref_name') }}@elseif(isset($emp_list)){{$emp_list->emp_prof_ref_name}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Mobile Number</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_prof_ref_number" value="@if ($errors->any()){{ old('emp_prof_ref_number') }}@elseif(isset($emp_list)){{$emp_list->emp_prof_ref_number}}@endif">
+                                    </div>
+                                </div>
+                                <!-- Form Group  -->
+                                <div class="form-group row">
+                                    <div class="col-md-5 _dForm-col-lft">
+                                        <label class="_dLabel">Occupation</label>
+                                    </div>
+                                    <div class="col-md-7 _dForm-col-right">
+                                        <input type="text" class="form-control" name="emp_prof_ref_occup" value="@if ($errors->any()){{ old('emp_prof_ref_occup') }}@elseif(isset($emp_list)){{$emp_list->emp_prof_ref_occup}}@endif">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="_card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="_checkDiv">
+                                    <div class="_checkDiv-hdr">
+                                        <p class="_card-title">Documents Collection Check List 1</p>
+                                    </div>
+                                    <div class="_checkDiv-body">
+                                        @php
+                                            // dd($emp_chklist_details);
+                                            if(isset($emp_chklist_details))
+                                            {
+                                                $emp_chklist_details = collect($emp_chklist_details);
+                                                $doc_resume = $emp_chklist_details->where('emp_doc_name','resume')->first();
+                                                $doc_address_proof = $emp_chklist_details->where('emp_doc_name','address proof')->all();
+                                                $doc_photograph = $emp_chklist_details->where('emp_doc_name','photograph')->first();
+                                                $doc_pan = $emp_chklist_details->where('emp_doc_name','pan/driving card')->first();
+                                                $doc_uan = $emp_chklist_details->where('emp_doc_name','uan card')->first();
+
+                                                $doc_offer = $emp_chklist_details->where('emp_doc_name','offer')->all();
+                                                $doc_pay_sleep = $emp_chklist_details->where('emp_doc_name','pay sleep')->all();
+
+                                                $doc_esi_form_1 = $emp_chklist_details->where('emp_doc_name','esi form 1')->first();
+                                                $doc_epf_form_2 = $emp_chklist_details->where('emp_doc_name','epf form 2')->first();
+                                                $doc_epf_form_11 = $emp_chklist_details->where('emp_doc_name','epf form 11')->first();
+                                                $doc_Character_certificate = $emp_chklist_details->where('emp_doc_name','Character certificate')->first();
+                                                $doc_aadhar_card = $emp_chklist_details->where('emp_doc_name','aadhar card')->first();
+                                                $doc_academic_mark_sheet = $emp_chklist_details->where('emp_doc_name','academic mark sheet')->all();
+
+                                            }
+                                            // $doc_resume = $emp_chklist_details->where('emp_doc_name','resume')->all();
+                                            // dd($doc_resume);
+                                        @endphp
+
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title">Resume @if(isset($doc_resume))<a href="{{ asset('storage/'.$doc_resume->doc_path) }}" target="_blank" data-toggle="tooltip" title="Resume"><i class="fas fa-link"></i></a>@endif</span></div>
+                                            <div class="col-md-6">
+                                                {{-- <input type="file" class="form-control" name="resume"> --}}
+                                                <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="resume_chk" value="1" @if(isset($doc_resume)){{$doc_resume->emp_check_list_status == 1 ? 'checked' : ''}}@endif>
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="resume">
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title">Address Proof  - Permanent & temporary @if(isset($doc_address_proof))@foreach ($doc_address_proof as $item)
+                                                {{-- @dd($item); --}}
+                                                <a href="{{ asset('storage/'.$item->doc_path) }}" target="_blank" data-toggle="tooltip" title="Address Proof"><i class="fas fa-link"></i></a>
+                                            @endforeach
+                                            @endif</span></div>
+                                            <div class="col-md-6">
+                                                {{-- <input type="file" class="form-control" name="addr_proff[]" multiple> --}}
+                                                <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="add_chk" value="1">
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="addr_proff[]" multiple>
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title">Photo ID Proof – Pan Card/Driving License @if(isset($doc_pan))<a href="{{ asset('storage/'.$doc_pan->doc_path) }}" target="_blank" data-toggle="tooltip" title="Pan Card"><i class="fas fa-link"></i></a>@endif</span></div>
+                                            <div class="col-md-6">
+                                                {{-- <input type="file" class="form-control" name="pan_driving_card"> --}}
+                                                <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="pan_chk" value="1" @if(isset($doc_pan)){{$doc_pan->emp_check_list_status == 1 ? 'checked' : ''}}@endif>
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="pan_driving_card">
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {{-- <div class="col-md-1">
+                                                <label class="_cus-checkbox">
+                                                    <input type="checkbox" name="pan_chk" value="1">
+                                                    <span></span>
+                                                </label>
+                                            </div>  --}}
+                                        </div>
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title">Print copy of UAN card (if PF is applicable) @if(isset($doc_uan))<a href="{{ asset('storage/'.$doc_uan->doc_path) }}" target="_blank" data-toggle="tooltip" title="UAN card"><i class="fas fa-link"></i></a>@endif</span></div>
+                                            <div class="col-md-6">
+                                                {{-- <input type="file" class="form-control" name="uan_card"> --}}
+                                                <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="uan_chk" value="1" @if(isset($doc_uan)){{$doc_uan->emp_check_list_status == 1 ? 'checked' : ''}}@endif>
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="uan_card">
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {{-- <div class="col-md-1">
+                                                <label class="_cus-checkbox">
+                                                    <input type="checkbox" name="uan_chk" value="1">
+                                                    <span></span>
+                                                </label>
+                                            </div>  --}}
+                                        </div>
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title">Offer Letter & Release Letter of Previous company @if(isset($doc_offer))@foreach ($doc_offer as $item)
+                                                {{-- @dd($item); --}}
+                                                <a href="{{ asset('storage/'.$item->doc_path) }}" target="_blank" data-toggle="tooltip" title="Offer Letter & Release Letter"><i class="fas fa-link"></i></a>
+                                            @endforeach
+                                            @endif</span></div>
+                                            <div class="col-md-6">
+                                                {{-- <input type="file" class="form-control" name="offer_realese_letter[]" multiple> --}}
+                                                <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="offer_lealese" value="1">
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="offer_realese_letter[]" multiple>
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title">Payslips of last three month @if(isset($doc_pay_sleep))@foreach ($doc_pay_sleep as $item)
+                                                {{-- @dd($item); --}}
+                                                <a href="{{ asset('storage/'.$item->doc_path) }}" target="_blank" data-toggle="tooltip" title="Payslips"><i class="fas fa-link"></i></a>
+                                            @endforeach
+                                            @endif</span></div>
+                                            <div class="col-md-6">
+                                                {{-- <input type="file" class="form-control" name="payslip[]" multiple> --}}
+                                                <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="payslip_chk" value="1">
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="payslip[]" multiple>
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="_checkDiv">
+                                    <div class="_checkDiv-hdr">
+                                        <p class="_card-title">Documents Collection Check List 2</p>
+                                    </div>
+                                    <div class="_checkDiv-body">
+
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title"> ESI – Form 1 @if(isset($doc_esi_form_1))<a href="{{ asset('storage/'.$doc_esi_form_1->doc_path) }}" target="_blank" data-toggle="tooltip" title="ESI – Form 1"><i class="fas fa-link"></i></a>@endif</span></div>
+                                            <div class="col-md-6">
+
+                                                <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="from_1_chk" value="1" @if(isset($doc_esi_form_1)){{$doc_esi_form_1->emp_check_list_status == 1 ? 'checked' : ''}}@endif>
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="esi_form_1">
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title"> EPF – Form 2 @if(isset($doc_epf_form_2))<a href="{{ asset('storage/'.$doc_epf_form_2->doc_path) }}" target="_blank" data-toggle="tooltip" title="EPF – Form 2"><i class="fas fa-link"></i></a>@endif</span></div>
+                                            <div class="col-md-6">
+                                                 {{-- <input type="file" class="form-control" name="epf_form_2"> --}}
+                                                 <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="from_2_chk" value="1" @if(isset($doc_epf_form_2)){{$doc_epf_form_2->emp_check_list_status == 1 ? 'checked' : ''}}@endif>
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="epf_form_2">
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title"> EPF – Form 11 @if(isset($doc_epf_form_11))<a href="{{ asset('storage/'.$doc_epf_form_11->doc_path) }}" target="_blank" data-toggle="tooltip" title="EPF – Form 11"><i class="fas fa-link"></i></a>@endif</span></div>
+                                            <div class="col-md-6">
+                                                {{-- <input type="file" class="form-control" name="epf_form_11"> --}}
+                                                <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="from_11_chk" value="1" @if(isset($doc_epf_form_11)){{$doc_epf_form_11->emp_check_list_status == 1 ? 'checked' : ''}}@endif>
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="epf_form_11">
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title"> Character Certificate @if(isset($doc_Character_certificate))<a href="{{ asset('storage/'.$doc_Character_certificate->doc_path) }}" target="_blank" data-toggle="tooltip" title="Character Certificate"><i class="fas fa-link"></i></a>@endif</span></div>
+                                            <div class="col-md-6">
+                                                {{-- <input type="file" class="form-control" name="Character_certificate"> --}}
+                                                <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="char_cert_chk" value="1" @if(isset($doc_Character_certificate)){{$doc_Character_certificate->emp_check_list_status == 1 ? 'checked' : ''}}@endif>
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="Character_certificate">
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title">2 copies of Passport Size Photographs @if(isset($doc_photograph))<a href="{{ asset('storage/'.$doc_photograph->doc_path) }}" target="_blank" data-toggle="tooltip" title="Photographs"><i class="fas fa-link"></i></a>@endif</span></div>
+                                            <div class="col-md-6">
+                                                {{-- <input type="file" class="form-control" name="photograph"> --}}
+                                                <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="photo_chk" value="1" @if(isset($doc_photograph)){{$doc_photograph->emp_check_list_status == 1 ? 'checked' : ''}}@endif>
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="photograph">
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title">Xerox Copy Of Aadhar Card @if(isset($doc_aadhar_card))<a href="{{ asset('storage/'.$doc_aadhar_card->doc_path) }}" target="_blank" data-toggle="tooltip" title="Aadhar Card"><i class="fas fa-link"></i></a>@endif</span></div>
+                                            <div class="col-md-6">
+                                                {{-- <input type="file" class="form-control" name="aadhar_card"> --}}
+                                                <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="aadahar_chk" value="1" @if(isset($doc_aadhar_card)){{$doc_aadhar_card->emp_check_list_status == 1 ? 'checked' : ''}}@endif>
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="aadhar_card">
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {{-- <div class="col-md-1">
+                                                <label class="_cus-checkbox">
+                                                    <input type="checkbox" name="aadahar_chk" value="1">
+                                                    <span></span>
+                                                </label>
+                                            </div>  --}}
+                                        </div>
+                                        <div class="_d-checkList-2 row">
+                                            <div class="col-md-6"> <span class="_d-list-title">Academic Mark Sheets @if(isset($doc_academic_mark_sheet))@foreach ($doc_academic_mark_sheet as $item)
+                                                {{-- @dd($item); --}}
+                                                <a href="{{ asset('storage/'.$item->doc_path) }}" target="_blank" data-toggle="tooltip" title="Academic Mark Sheets"><i class="fas fa-link"></i></a>
+                                            @endforeach
+                                            @endif</span></div>
+                                            <div class="col-md-6">
+                                                {{-- <input type="file" class="form-control" name="academic_mark_sheet[]" multiple> --}}
+                                                <div class="row _cu-row">
+                                                    <div class="col-2 _checkBox-col">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="mk_sheet_chk" value="1">
+                                                            <span></span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="col-10 _fileupload-col">
+                                                        <div class="custom-file _customFileUplaod">
+                                                            <input type="file" class="custom-file-input" name="academic_mark_sheet[]" multiple>
+                                                            <label class="custom-file-label" for="">No FIle Choosen</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {{-- <div class="col-md-1">
+                                                <label class="_cus-checkbox">
+                                                    <input type="checkbox" name="mk_sheet_chk" value="1">
+                                                    <span></span>
+                                                </label>
+                                            </div>  --}}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{-- form end 2 --}}
+                </div>
+            </div>
+        </div>
+
+        <!-- Div : Begin -->
+
+        {{-- <div class="_btn-div text-left">
+            <button type="submit" class="btn _btn _btn-small">Submit</button>
+        </div> --}}
+        <div class="_card-body _btn-div text-left">
+            <button type="submit" class="btn _btn _btn-small">Submit</button>
+        </div>
+    </form>
+</div>
+@endsection
+
+@push('scripts')
+<script>
+    // Add the following code if you want the name of the file appear on select
+    $(".custom-file-input").on("change", function() {
+    var fileName = $(this).val().split("\\").pop();
+    $(this).siblings(".custom-file-label").addClass("selected").html(fileName);
+    });
+    $(document).ready(function(){
+        $('.js-example-basic-single').select2();
+        // $("#proj_name").change(function() {
+        //     var proj_id = $(this).find(':selected').attr('data-id');
+        //     // console.log(proj_id);
+        //         $.ajax({
+        //         type:'POST',
+        //         url:"{{url('get-zone')}}",
+        //         data:{project_id:proj_id, _token : '<?php echo csrf_token() ?>'},
+        //         success:function(data) {
+        //         // console.log(data);
+        //             var des_j = '<option value="">Select zone</option>';
+        //             $.each( data, function( index, value ){
+        //             // console.log(value);
+        //                 des_j += '<option value="'+value.zone_name+'" data-id="'+value.zone_id+'">'+value.zone_name+'</option>';
+        //             });
+        //             $("#zone_name").html(des_j);
+        //         }
+        //     });
+        // });
+
+        // $("#zone_name").change(function() {
+        //     var zone_id = $(this).find(':selected').attr('data-id');
+        //     // console.log(proj_id);
+        //         $.ajax({
+        //         type:'POST',
+        //         url:"{{url('get-circle')}}",
+        //         data:{zone_id:zone_id, _token : '<?php echo csrf_token() ?>'},
+        //         success:function(data) {
+        //         // console.log(data);
+        //             var des_j = '<option value="">Select circle</option>';
+        //             $.each( data, function( index, value ){
+        //             // console.log(value);
+        //                 des_j += '<option value="'+value.circle_name+'" data-id="'+value.circle_id+'">'+value.circle_name+'</option>';
+        //             });
+        //             $("#circle_name").html(des_j);
+        //         }
+        //     });
+        // });
+
+        // $("#circle_name").change(function() {
+        //     var circle_id = $(this).find(':selected').attr('data-id');
+        //     // console.log(proj_id);
+        //         $.ajax({
+        //         type:'POST',
+        //         url:"{{url('get-division')}}",
+        //         data:{circle_id:circle_id, _token : '<?php echo csrf_token() ?>'},
+        //         success:function(data) {
+        //         // console.log(data);
+        //             var des_j = '<option value="">Select division</option>';
+        //             $.each( data, function( index, value ){
+        //             // console.log(value);
+        //                 des_j += '<option value="'+value.division_name+'" data-id="'+value.division_id+'">'+value.division_name+'</option>';
+        //             });
+        //             $("#division_name").html(des_j);
+        //         }
+        //     });
+        // });
+
+        // $("#division_name").change(function() {
+        //     var division_id = $(this).find(':selected').attr('data-id');
+        //     // console.log(proj_id);
+        //         $.ajax({
+        //         type:'POST',
+        //         url:"{{url('get-sub-division')}}",
+        //         data:{division_id:division_id, _token : '<?php echo csrf_token() ?>'},
+        //         success:function(data) {
+        //         // console.log(data);
+        //             var des_j = '<option value="">Select sub-division</option>';
+        //             $.each( data, function( index, value ){
+        //             // console.log(value);
+        //                 des_j += '<option value="'+value.sub_division_name+'" data-id="'+value.sub_division_id+'">'+value.sub_division_name+'</option>';
+        //             });
+        //             $("#sub_division_name").html(des_j);
+        //         }
+        //     });
+        // });
+
+        $("#proj_name").change(function() {
+            var proj_name = $(this).find(':selected').attr('data-id');
+            // console.log(proj_id);
+                $.ajax({
+                type:'POST',
+                url:"{{url('get-office')}}",
+                data:{proj_name:proj_name, _token : '<?php echo csrf_token() ?>'},
+                success:function(data) {
+                console.log(data);
+                    var des_j = '<option value="" disabled selected>Select office name</option>';
+                    $.each( data, function( index, value ){
+                    // console.log(value);
+                        des_j += '<option value="'+value.emp_office_id+'" data-id="'+value.emp_office_id+'">'+value.emp_office_name+'</option>';
+                    });
+                    $("#office_id").html(des_j);
+                }
+            });
+        });
+    });
+</script>
+@endpush

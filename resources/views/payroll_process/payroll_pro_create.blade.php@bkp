@@ -1,0 +1,246 @@
+@extends('layouts.app_sujanix')
+@push('styles')
+    <style>
+        .progress { position:relative; width:100%; }
+        .bar { background-color: ##5c9a6a; width:0%; height:20px; }
+         .percent { position:absolute; display:inline-block; left:50%; color: #7F98B2;}
+   </style>
+@endpush
+
+@section('content')
+<div class="_ad-body-main">
+    <!-- Admin Body Header -->
+    {{-- <div class="_adHead">
+        <h2 class="_ad-title">Payroll Process</h2>
+    </div> --}}
+    <!-- Div : Begin -->
+    <div class="_card">
+
+        <div class="row">
+            <div class="col-lg-7 col-md-8">
+
+
+                    <form method="POST" action="{{ route('payroll.store') }}" enctype="multipart/form-data">
+
+
+                        @csrf
+                        {{-- @dd($errors, Session::get('success')); --}}
+                        <!-- Form Group  -->
+                        <div class="form-group row">
+                            <div class="col-md-4 _dForm-col-lft">
+                                <label class="_dLabel">Project</label>
+                            </div>
+
+                            <div class="col-md-8 _dForm-col-right">
+                                <select name="proj_name" id="proj_name" class="form-control">
+                                    <option value="" data-id ="">Select Project</option>
+
+                                    @forelse($project_lists as $project_list)
+                                        <option value="{{ $project_list->emp_proj_name }}" data-id="{{ $project_list->emp_proj_name }}" @if ($errors->any()){{ old('proj_name') == $project_list->emp_proj_name ? 'selected' : ''}}@elseif(isset($emp_list)  && $emp_list->office_id!=''){{ $emp_list->office->emp_proj_name == $project_list->emp_proj_name? 'selected' : '' }}@endif >{{ $project_list->emp_proj_name }}</option>
+                                        @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                        </div>
+                        <!-- Form Group  -->
+                        {{-- <div class="form-group row">
+                            <div class="col-md-4 _dForm-col-lft">
+                                <label class="_dLabel">Office</label>
+                            </div>
+                            <div class="col-md-8 _dForm-col-right">
+                                <select name="office_id" id="office_id" class="form-control js-example-basic-single">
+                                    <option value="">Select Office</option>
+
+                                </select>
+                            </div>
+
+                        </div> --}}
+                        <!-- Form Group  -->
+                        <div class="form-group row">
+                            <div class="col-md-4 _dForm-col-lft">
+                                <label class="_dLabel">Select Pay Month</label>
+                            </div>
+                            <div class="col-md-8 _dForm-col-right">
+                                <select name="emp_paymonth" id="emp_paymonth" class="form-control" required="">
+                                    <option value="">Select month</option>
+                                    @foreach (range(1, 12) as $m)
+                                        <option value="{{ date('F', mktime(0, 0, 0, $m, 1)) }}">{{ date('F', mktime(0, 0, 0, $m, 1)) }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Form Group  -->
+                        <div class="form-group row">
+                            <div class="col-md-4 _dForm-col-lft">
+                                <label class="_dLabel">Select Pay Year</label>
+                            </div>
+                            <div class="col-md-8 _dForm-col-right">
+                                <select name="emp_payyear" id="emp_payyear" class="form-control" required="">
+                                    <option value="">Select Year</option>
+                                    @for($i =-3;$i<2;$i++)
+                                    <option value="@php echo date('Y')+$i; @endphp" <?php if(isset($f_year)){
+                                        if($f_year == (date('Y')+$i)){ echo "selected";}}elseif(date('Y') ==(date('Y')+$i)){ echo "selected"; }?>>@php echo date('Y')+$i; @endphp</option>
+                                    @endfor
+                                </select>
+                            </div>
+                        </div>
+                        <!-- Form Group  -->
+                        <div class="form-group row">
+                            <div class="col-md-4 _dForm-col-lft">
+                                <label class="_dLabel">Download Wages Template</label>
+                            </div>
+                            <div class="col-md-8 _dForm-col-right">
+                                <button class="btn _btn download-pay" type="button">
+                                    Download Wages Template <i class="fa fa-download"></i>
+                                    {{-- <input type="button" class="form-control _downloadInput"> --}}
+                                    {{-- <label></label> --}}
+                                </button>
+                            </div>
+                        </div>
+                        <!-- Form Group  -->
+                        <div class="form-group row">
+                            <div class="col-md-4 _dForm-col-lft">
+                                <label class="_dLabel">Upload wages sheet</label>
+                            </div>
+                            <div class="col-md-8 _dForm-col-right">
+                                <div class="custom-file">
+                                    <input type="file" class="form-control" name="upload_file" required="">
+                                    {{-- <label class="custom-file-label" for="customFile"></label> --}}
+                                </div>
+                            </div>
+                        </div>
+
+                       {{--  <div class="progress">
+                        <div class="bar"></div >
+                        <div class="percent">0%</div >
+                    </div> --}}
+
+
+
+                        <!-- Form Group  -->
+                        <div class="form-group row">
+                            <div class="col-md-4 _dForm-col-lft">
+
+                            </div>
+                            <div class="col-md-8 _dForm-col-right">
+                                <button type="submit" class="btn _btn _btn-small">
+                                    @if(isset($office_dtl))
+                                            Update
+                                    @else
+                                        {{ __('Submit') }}
+                                    @endif
+                                </button>
+                            </div>
+                        </div>
+
+                         <!-- Form Group  -->
+                        <div class="form-group" id="progress_bar">
+
+                            <div class="progress">
+                                <div class="bar"></div >
+                                <div class="percent">0%</div >
+                            </div>
+
+                        </div>
+                        <div class="text-left">
+
+                        </div>
+                    </form>
+                     <div class="row">
+            @if ($message = Session::get('success'))
+                <div class="col-sm-12 alert alert-success alert-block">
+                <button type="button" class="close" data-dismiss="alert">×</button>
+                        <strong>{{ $message }}</strong>
+                </div>
+            @endif
+        </div>
+            </div>
+        </div>
+    </div>
+    <!-- Div : Begin -->
+
+</div>
+@endsection
+
+@push('scripts')
+
+    <script>
+        $(".custom-file-input").on("change", function() {
+            var fileName = $(this).val().split("\\").pop();
+            $(this).siblings(".custom-file-label").addClass("selected").html(fileName);
+        });
+        $(document).ready(function(){
+            // $('.js-example-basic-single').select2();
+            // $("#proj_name").change(function() {
+            //     var proj_name = $(this).find(':selected').attr('data-id');
+            //     // console.log(proj_id);
+            //         $.ajax({
+            //         type:'POST',
+            //         url:"{{url('get-office')}}",
+            //         data:{proj_name:proj_name, _token : '<?php echo csrf_token() ?>'},
+            //         success:function(data) {
+            //         console.log(data);
+            //             var des_j = '<option value="" disabled selected>Select office name</option>';
+            //             $.each( data, function( index, value ){
+            //             // console.log(value);
+            //                 des_j += '<option value="'+value.emp_office_id+'" data-id="'+value.emp_office_id+'">'+value.emp_office_name+'</option>';
+            //             });
+            //             $("#office_id").html(des_j);
+            //         }
+            //     });
+            // });
+            $('#progress_bar').hide();
+
+                var bar = $('.bar');
+                var percent = $('.percent');
+
+                $('form').ajaxForm({
+                    beforeSend: function() {
+                    $('#progress_bar').show();
+                        var percentVal = '0%';
+                        bar.width(percentVal)
+                        percent.html(percentVal);
+                    },
+                    uploadProgress: function(event, position, total, percentComplete) {
+                        var percentVal = percentComplete + '%';
+                        bar.width(percentVal)
+                        percent.html(percentVal);
+                    },
+                    success: function() {
+                        var percentVal = 'Wait, Saving';
+                        bar.width(percentVal)
+                        percent.html(percentVal);
+                    },
+                    complete: function(xhr) {
+                        alert('File Uploaded Successfully');
+                        window.location.href = "{{ url('payroll/create') }}";
+                    }
+                });
+
+            $('.download-pay').click(function(){
+                var proj_name = $('#proj_name').val();
+                // var office_id = $('#office_id').val();
+                var emp_paymonth = $('#emp_paymonth').val();
+                if(proj_name == '')
+                {
+                    alert('Please select Project Name');
+                }
+                // else if(office_id == '')
+                // {
+                //     alert('Please select Office Name');
+                // }
+                else if(emp_paymonth == '')
+                {
+                    alert('Please select Paymonth');
+                }
+                if(proj_name != '' || emp_paymonth != '' )
+                {
+                    window.open("{{ url('sample_payroll') }}"+"/"+proj_name+"/"+emp_paymonth, '_parent');
+
+                }
+
+            });
+        });
+    </script>
+@endpush

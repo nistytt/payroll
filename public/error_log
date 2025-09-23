@@ -1,0 +1,20 @@
+[19-May-2020 12:34:25 Asia/Kolkata] PHP Fatal error:  Maximum execution time of 90 seconds exceeded in /home/intlumin/public_html/dev/sujanix-beta/vendor/laravel/framework/src/Illuminate/Database/Connection.php on line 623
+[09-Jun-2020 17:51:50 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 17:52:02 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 17:52:16 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 17:52:40 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:08:13 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:09:13 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:12:22 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:12:36 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:12:53 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:12:57 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:13:13 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:13:32 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:13:47 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:14:22 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:14:58 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:15:27 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:17:44 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:17:50 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11
+[09-Jun-2020 18:21:11 Asia/Kolkata] PHP Fatal error:  Trait 'Spatie\Activitylog\Traits\LogsActivity' not found in /home/intlumin/public_html/dev/sujanix-beta/app/Office.php on line 11

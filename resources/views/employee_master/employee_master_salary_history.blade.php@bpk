@@ -1,0 +1,237 @@
+@extends('layouts.app_sujanix')
+
+@push('styles')
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/jquery.dataTables.min.css">
+
+@endpush
+
+@section('content')
+<style>
+    .dataTables_filter {
+        display: none;
+    }
+</style>
+<div class="_ad-body-main">
+    <!-- Admin Body Header -->
+    {{-- <div class="_adHead">
+        <h2 class="_ad-title">Meter Reader List</h2>
+    </div> --}}
+    <!-- Div : Begin -->
+    <div class="_card">
+        <div class="row">
+            @if ($message = Session::get('success'))
+                <div class="col-sm-12 alert alert-success alert-block">
+                <button type="button" class="close" data-dismiss="alert">×</button>
+                        <strong>{{ $message }}</strong>
+                </div>
+            @endif
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <form>
+                    <div class="row">
+                        <div class="form-group col-md-3">
+                            <label>Name</label>
+                            <input type="text" placeholder="Name" id="emp_name">
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label>Employee unique ID</label>
+                            <input type="text" placeholder="Employee unique ID" id="emp_unique_id">
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label>Project</label>
+                            <select name="proj_name" id="proj_name" class="form-control">
+                                <option value="">Select Project</option>
+                                @foreach($project_lists as $project_list)
+                                    <option value="{{ $project_list->emp_proj_name }}" data-id="{{ $project_list->emp_proj_name }}">{{ $project_list->emp_proj_name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label>Office</label>
+                            <select name="office_id" id="office_id" class="form-control js-example-basic-single">
+                                <option value="">Select Office</option>
+
+                            </select>
+
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label>Pay Month</label>
+                            <select name="pay_month" id="pay_month" class="form-control">
+                                <option value="">Select Month</option>
+                                @foreach (range(1, 12) as $m)
+                                        <option value="{{ date('F', mktime(0, 0, 0, $m, 1)) }}">{{ date('F', mktime(0, 0, 0, $m, 1)) }}</option>
+                                    @endforeach
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3">
+                            <label>Pay Year</label>
+                            <select class="form-control" name="pay_year" id="pay_year">
+                                <option value="">Select Year</option>
+                                @for($i =-10;$i<2;$i++)
+                                    <option value="{{ date('Y')+$i }}">{{ date('Y')+$i }} </option>
+                                @endfor
+                            </select>
+                        </div>
+                        <div class="form-group col-md-3" style="margin-top: auto;">
+                            <label>&nbsp;&nbsp;</label>
+                            {{-- <input type="text" placeholder="Name"> --}}
+                            <button type="button" class="btn _btn" id="search_btn">Search</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <hr>
+            <div class="col-sm-12" id = 'data_table_sec'>
+                <div class="table-responsive" style="width: 100%;">
+                    <table id="emp_list" class="table table-bordered table-hover dataTable" role="grid" aria-describedby="example2_info">
+                        <thead>
+                            <tr role="row">
+                                <th width="4%"> </th>
+                                <th width="4%"></th>
+                                <th width="4%"></th>
+                                <th width="4%"></th>
+                                <th width="4%"></th>
+                                <th width="4%" colspan="1" rowspan="2">CTC</th>
+                                <th width="35%" colspan="6" rowspan="1" >Amount of Wages Earned</th>
+                                <th width="12%" rowspan="1" colspan="3">Employee Contribution</th>
+                                <th width="12%" rowspan="2" colspan="1">Total Employee Contribution</th>
+                                <th width="12%" rowspan="1" colspan="3">Employer Contribution</th>
+                                <th width="10%" rowspan="2" colspan="1">Bonus Accumulated</th>
+                                <th width="10%" rowspan="2">Total Employer Contribution</th>
+                                <th style="width: 10%;" rowspan="2">Food Allowance</th>
+                                <th style="width: 19%;" rowspan="2">Incentive</th>
+                                <th style="width: 19%;" rowspan="2">Amount Payable</th>
+                                <th style="width: 19%;" rowspan="2">Deduction</th>
+                                <th style="width: 19%;" rowspan="2">Net Amount Payable</th>
+                            </tr>
+                            <tr role="row">
+                                <th width="4%"> Sl No</th>
+                                <th width="4%">Financial year</th>
+                                <th width="35%" class="sorting" tabindex="0" aria-controls="example2" rowspan="1" colspan="1">Month</th>
+                                <th width="4%">Payroll Id</th>
+                                <th width="4%">Employee Name</th>
+                                <th width="12%" rowspan="1" colspan="1">Basic</th>
+                                <th width="12%" rowspan="1" colspan="1">HRA</th>
+                                <th width="10%" rowspan="1" colspan="1" aria-sort="ascending">Conveyance</th>
+                                <th width="10%">Medical Allowance</th>
+                                <th style="width: 10%;">Incentive</th>
+                                <th style="width: 19%;">Gross</th>
+                                <th style="width: 19%;">EPF</th>
+                                <th style="width: 19%;">ESIC</th>
+                                <th style="width: 19%;">Mediclaim</th>
+                                <th style="width: 19%;">EPF</th>
+                                <th style="width: 19%;">ESIC</th>
+                                <th style="width: 19%;">Mediclaim</th>
+                            </tr>
+                        </thead>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Div : Begin -->
+
+</div>
+@endsection
+
+@push('scripts')
+    <script src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+
+    <script>
+    $(document).ready(function () {
+        $('#data_table_sec').hide();
+        // data_result();
+
+        $('.js-example-basic-single').select2();
+            $("#proj_name").change(function() {
+                var proj_name = $(this).find(':selected').attr('data-id');
+                // console.log(proj_id);
+                    $.ajax({
+                    type:'POST',
+                    url:"{{url('get-office')}}",
+                    data:{proj_name:proj_name, _token : '<?php echo csrf_token() ?>'},
+                    success:function(data) {
+                    console.log(data);
+                        var des_j = '<option value="" disabled selected>Select office name</option>';
+                        $.each( data, function( index, value ){
+                        // console.log(value);
+                            des_j += '<option value="'+value.emp_office_id+'" data-id="'+value.emp_office_id+'">'+value.emp_office_name+'</option>';
+                        });
+                        $("#office_id").html(des_j);
+                    }
+                });
+            });
+
+        $('#search_btn').click(function(){
+            $('#data_table_sec').show();
+            data_result();
+        });
+
+    });
+    function data_result()
+    {
+        var i = 1;
+            var emp_name = $('#emp_name').val();
+            var emp_unique_id = $('#emp_unique_id').val();
+            var proj_name = $('#proj_name').val();
+            var office_id = $('#office_id').val();
+            var pay_month = $('#pay_month').val();
+            var pay_year = $('#pay_year').val();
+            // table.destroy();
+        $('#emp_list').DataTable({
+            "destroy": true,
+            "processing": true,
+            "serverSide": true,
+            "ajax":{
+                     "url": "{{ url('employee_search') }}",
+                     "dataType": "json",
+                     "type": "POST",
+                     "data":{emp_name:emp_name, emp_unique_id:emp_unique_id, proj_name:proj_name, office_id:office_id, pay_month:pay_month, pay_year:pay_year, _token: "{{csrf_token()}}"}
+                   },
+            "columns": [
+                {
+                    "data":"",
+                    "searchable": false,
+                    "orderable": "false",
+                    render: function (data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
+                    }
+                },
+                { "data": "emp_payyear" },
+                { "data": "emp_paymonth" },
+                { "data": "employee_uniq_id" },
+                { "data": "emp_name" },
+                // { "data": "office_id" },
+                // { "data": "CTC"},
+                { "data": "CTC_other"},
+                { "data": "Basic_Amount"},
+                { "data": "HRA_Amount"},
+                { "data": "Conveyance_Amount"},
+                { "data": "Medical Allowance_Amount"},
+                { "data": "Incentive_Amount"},
+                { "data": "Gross_Amount"},
+                { "data": "EPF_Employee"},
+                { "data": "ESI_Employee"},
+                { "data": "Mediclaim_Employee"},
+                { "data": "total_employee_cont"},
+                { "data": "EPF_Employer"},
+                { "data": "ESI_Employer"},
+                { "data": "Mediclaim_Employer"},
+                { "data": "Bonus Accumulated_other"},
+                { "data": "total_employer_cont"},
+                { "data": "Food Allowance_other"},
+                { "data": "Incentive_other"},
+                { "data": "Amount Payable_other"},
+                { "data": "Deduction_other"},
+                { "data": "Net Amount Payable_other"}
+            ],
+            'columnDefs': [ {
+                'targets': [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25], /* column index */
+                'orderable': false, /* true or false */
+            }]
+        });
+    }
+</script>
+@endpush

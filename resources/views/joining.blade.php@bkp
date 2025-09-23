@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Joining Form | Sujanix</title>
+    <link rel="shortcut icon" type="image/x-icon" href="images/favicon.png">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/animate.min.css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        input[type="file"].form-control {
+            width: 100%;
+            background: #fff;
+            border: 1px solid #dcddde;
+            height: 29px;
+            padding: 1px 15px;
+            -webkit-appearance: none;
+            appearance: none;
+            -webkit-border-radius: 5;
+            -moz-border-radius: 5;
+            -ms-border-radius: 5;
+            border-radius: 5;
+            color: #a7a9ac;
+            font-size: 12px;
+        }
+        ._form-controll {
+            width: 100%;
+            background: #fff;
+            border: 1px solid #dcddde;
+            height: 29px;
+            padding: 1px 15px;
+            -webkit-appearance: none;
+            appearance: none;
+            -webkit-border-radius: 5;
+            -moz-border-radius: 5;
+            -ms-border-radius: 5;
+            border-radius: 5;
+            color: #a7a9ac;
+            font-size: 12px; 
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Begin: Main -->
+    {{-- <main class="_ad-main">         --}}
+        <!-- Admin Side Nav --> 
+        <?php //include('sidenav.php') ?>     
+
+        <!-- Admin body -->
+        {{-- <div class="_ad-main-cont"> --}}
+                  
+            <!-- Admin Header -->       
+             
+
+            <!-- Admin Body  -->
+            <div class="_ad-body"> 
+                <div>
+                    <h5>Joining Form</h5>
+                </div>              
+                <!-- Admin Body Main -->
+                <div class="_ad-body-main">
+                    <!-- Admin Body Header -->
+                    <!-- Div : Begin -->
+                    <div class="tab-content">
+                        <!-- Tab : Cont 1  -->
+                        
+                        <div class="_card _p-0">
+                            <form action="{{ url('joining-form') }}" method="POST" class="_dForm" enctype='multipart/form-data'>
+                                @csrf
+                                <div class="_card-hdr">
+                                    <p class="_card-title">Employee Personal Details Form</p>
+                                </div>
+                                <div class="_card-body">
+                                    <div class="row">
+                                        <div class="col-lg-6 col-md-8">
+                                            
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Name of the Applicant/Employee </label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_name" required value="{{ old('emp_name') }}">
+                                                    </div>    
+                                                </div>
+                                                 <!-- Form Group  -->
+                                                 <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Mobile No</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_contact_number"  value="{{ old('emp_contact_number') }}">
+                                                    </div>    
+                                                </div>
+                                                 <!-- Form Group  -->
+                                                 <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Date of Birth</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_dob"  value="{{ old('emp_dob') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Gender</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <div class="_d-radioList">
+                                                            <label class="_d-radio">
+                                                                <input type="radio" name="emp_gender" value="male" {{ old('emp_gender') == 'male' ? 'checked' : ''}}> Male
+                                                                <span></span>
+                                                            </label>
+                                                            <label class="_d-radio">
+                                                                <input type="radio" name="emp_gender" value="female" {{ old('emp_gender') == 'female' ? 'checked' : ''}}> Female
+                                                                <span></span>
+                                                            </label>                                               
+                                                        </div>
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Blood Group</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">                                           
+                                                        <select name="emp_blood_group" id="emp_blood_group" class="form-control">
+                                                            <option value=""></option>
+                                                            <option value="A+" {{ old('emp_blood_group') == 'A+' ? 'selected' : ''}}>A+</option>
+                                                            <option value="A-" {{ old('emp_blood_group') == 'A-' ? 'selected' : ''}}>A-</option>
+                                                            <option value="B+" {{ old('emp_blood_group') == 'B+' ? 'selected' : ''}}>B+</option>
+                                                            <option value="B-" {{ old('emp_blood_group') == 'B-' ? 'selected' : ''}}>B-</option>
+                                                            <option value="O+" {{ old('emp_blood_group') == 'O+' ? 'selected' : ''}}>O+</option>
+                                                            <option value="O-" {{ old('emp_blood_group') == 'O-' ? 'selected' : ''}}>O-</option>
+                                                            <option value="AB+" {{ old('emp_blood_group') == 'AB+' ? 'selected' : ''}}>AB+</option>
+                                                            <option value="AB-" {{ old('emp_blood_group') == 'AB-' ? 'selected' : ''}}>AB-</option>
+                                                        </select>
+                                                    </div>     
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Mail-Id</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="email" class="form-control" name="emp_mail_id"  value="{{ old('emp_mail_id') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Aadhar Card No</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_aadhar_number" id="emp_aadhar_number" required  value="{{ old('emp_aadhar_number') }}">
+                                                        
+                                                        @error('emp_aadhar_number')
+                                                            <span class="invalid-feedback" role="alert">
+                                                                <strong>{{ $message }}</strong>
+                                                            </span>
+                                                        @enderror
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Bank Account Number(SBI)</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_bank_acc_number"  value="{{ old('emp_bank_acc_number') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">IFSC Code</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_bank_ifsc_code"  value="{{ old('emp_bank_ifsc_code') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Branch name</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_bank_branch_name"  value="{{ old('emp_bank_branch_name') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Passport NO/Driving License No/Pan Card</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_pan_number" id="emp_pan_number" required value="{{ old('emp_pan_number') }}">
+                                                        
+                                                        @error('emp_pan_number')
+                                                            <span class="invalid-feedback" role="alert">
+                                                                <strong>{{ $message }}</strong>
+                                                            </span>
+                                                        @enderror
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">No/Other</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Source/Name of Person reffered BCITS with</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_prof_ref_name" value="{{ old('emp_prof_ref_name') }}">
+                                                    </div>    
+                                                </div>
+                                                 <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Contact No</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_prof_ref_number" value="{{ old('emp_prof_ref_number') }}">
+                                                    </div>    
+                                                </div>
+                                                {{-- parmanent group --}}
+                                                <div>
+                                                    Parmanent
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Address with Pin Code</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_add_line_one"  value="{{ old('emp_add_line_one') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Tel No</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="" >
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Mobile No</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="">
+                                                    </div>    
+                                                </div>
+                                                {{-- parmanent group --}}
+                                                <div>
+                                                    Current
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Address with Pin Code</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_add_line_one" value="{{ old('emp_add_line_one') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Tel No</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Mobile No</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="">
+                                                    </div>    
+                                                </div>
+                                                <div>
+                                                    <p>Family Details</p>
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Father's Name</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_father_name"  value="{{ old('emp_father_name') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Contact Number</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_father_number" value="{{ old('emp_father_number') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Occupation</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_father_occupation" value="{{ old('emp_father_occupation') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Mother's Name</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_mother_name" value="{{ old('emp_mother_name') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Contact Number</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_mother_number" value="{{ old('emp_mother_number') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Occupation</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_mother_occupation" value="{{ old('emp_mother_occupation') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Others Name</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Contact Number</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Occupation</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="">
+                                                    </div>    
+                                                </div>
+                                                <div>
+                                                    Emergency Contact Person   
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Name</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_emerg_name" value="{{ old('emp_emerg_name') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Relationship</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_emerg_rship" value="{{ old('emp_emerg_rship') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Mobile Number</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_emerg_number" value="{{ old('emp_emerg_number') }}">
+                                                    </div>    
+                                                </div>
+                                                <!-- Form Group  -->
+                                                <div class="form-group row">
+                                                    <div class="col-md-5 _dForm-col-lft">
+                                                        <label class="_dLabel">Email</label>
+                                                    </div>
+                                                    <div class="col-md-7 _dForm-col-right">
+                                                        <input type="text" class="form-control" name="emp_emerg_email" value="{{ old('emp_emerg_email') }}">
+                                                    </div>    
+                                                </div>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="_card-hdr">
+                                    <p class="_card-title">Academic Details</p>
+                                </div>
+                                <div class="_card-body">
+                                    <p class="_card-subtitle">Academic record -    Xth Details</p>
+                                    
+                                    <div class="row">
+                                        <div class="col-lg-7 col-md-8">                                           
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Regular</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <div class="_d-radioList">
+                                                        <label class="_d-radio">
+                                                            <input type="radio" name="emp_tenth_regular" value="yes" {{ old('emp_tenth_regular') == 'yes' ? 'checked' : ''}}> Yes
+                                                            <span></span>
+                                                        </label>
+                                                        <label class="_d-radio">
+                                                            <input type="radio" name="emp_tenth_regular" value="no" {{ old('emp_tenth_regular') == 'no' ? 'checked' : ''}}> No
+                                                            <span></span>
+                                                        </label>                                               
+                                                    </div>
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Institute Name</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_tenth_inst" value="{{ old('emp_tenth_inst') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Year Of Passing</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_tenth_year" value="{{ old('emp_tenth_year') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row" value="{{ old('emp_emerg_email') }}">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Percentage Details</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                <input type="text" class="form-control" name="emp_tenth_percent" value="{{ old('emp_tenth_percent') }}">
+                                                </div>    
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="_card-subtitle">Academic record - XIIth Details</p>
+                                    <div class="row">
+                                        <div class="col-lg-7 col-md-8">                                           
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Regular</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <div class="_d-radioList">
+                                                        <label class="_d-radio">
+                                                            <input type="radio" name="emp_twelth_regular" value="yes" {{ old('emp_twelth_regular') == 'yes' ? 'checked' : ''}}> Yes
+                                                            <span></span>
+                                                        </label>
+                                                        <label class="_d-radio">
+                                                            <input type="radio" name="emp_twelth_regular" value="no" {{ old('emp_twelth_regular') == 'no' ? 'checked' : ''}}> No
+                                                            <span></span>
+                                                        </label>                                               
+                                                    </div>
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Institute Name</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_twelth_inst" value="{{ old('emp_twelth_inst') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Year Of Passing</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_twelth_year" value="{{ old('emp_twelth_year') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Percentage Details</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_twelth_percent" value="{{ old('emp_twelth_percent') }}">
+                                                </div>    
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="_card-subtitle">Academic record - Bachelors</p>
+                                    <div class="row">
+                                        <div class="col-lg-7 col-md-8">                                           
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Regular</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <div class="_d-radioList">
+                                                        <label class="_d-radio">
+                                                            <input type="radio" name="emp_degree_regular" value="yes" {{ old('emp_degree_regular') == 'yes' ? 'checked' : ''}}> Yes
+                                                            <span></span>
+                                                        </label>
+                                                        <label class="_d-radio">
+                                                            <input type="radio" name="emp_degree_regular" value="no" {{ old('emp_degree_regular') == 'no' ? 'checked' : ''}}> No
+                                                            <span></span>
+                                                        </label>                                               
+                                                    </div>
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Institute Name</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_degree_inst" value="{{ old('emp_degree_inst') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Year Of Passing</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_degree_year" value="{{ old('emp_degree_year') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Percentage Details</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_degree_percent" value="{{ old('emp_degree_percent') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Additional Qualification</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_addnl_qual" value="{{ old('emp_addnl_qual') }}">
+                                                </div>    
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="_card-subtitle">If Experienced</p>
+                                    <div class="row">
+                                        <div class="col-lg-7 col-md-8">                                           
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Name</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_exp_org_name" value="{{ old('emp_exp_org_name') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Address of the Organization</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <textarea rows="5" class="form-control" name=""></textarea>
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Designation</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_exp_desg" value="{{ old('emp_exp_desg') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">No of Year Experiance</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_exp_years" value="{{ old('emp_exp_years') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Contact person for verification with No</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="">
+                                                </div>    
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="_card-subtitle">Professional References </p>
+                                    <div class="row">
+                                        <div class="col-lg-7 col-md-8">                                           
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Name</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_prof_ref_name" value="{{ old('emp_prof_ref_name') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Mobile No</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_prof_ref_number" value="{{ old('emp_prof_ref_number') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Occupation</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_prof_ref_occup" value="{{ old('emp_prof_ref_occup') }}">
+                                                </div>    
+                                            </div>
+                                            <p>I certify that the above stated statements are true to the best if my knowledge</p>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Place</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Date</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="emp_doj" value="{{ old('emp_doj') }}">
+                                                </div>    
+                                            </div>
+                                            <!-- Form Group  -->
+                                            <div class="form-group row">
+                                                <div class="col-md-5 _dForm-col-lft">
+                                                    <label class="_dLabel">Signature</label>
+                                                </div>
+                                                <div class="col-md-7 _dForm-col-right">
+                                                    <input type="text" class="form-control" name="">
+                                                </div>    
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="_card-subtitle">Documents to be attached</p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="_checkDiv">
+                                                <div class="_checkDiv-hdr">
+                                                    <p class="_card-title">Documents Collection Check List 1</p>
+                                                </div>
+                                                <div class="_checkDiv-body">
+                                                    <div class="_d-checkList">
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="" value="1"> Resume
+                                                            <span></span>
+                                                        </label>
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="" value="2"> Address proof  - Permanent & temporary 
+                                                            <span></span>
+                                                        </label> 
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="" value=""> Photo ID Proof – Pan Card/Driving License
+                                                            <span></span>
+                                                        </label>      
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="" value=""> Xerox copy of Aadhar Card
+                                                            <span></span>
+                                                        </label> 
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="" value=""> Academic Mark Sheets
+                                                            <span></span>
+                                                        </label> 
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="" value=""> SBI Account Details (Passbook Xerox)
+                                                            <span></span>
+                                                        </label> 
+                                                        {{-- <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="" value=""> 2 copies of Passport Size Photographs
+                                                            <span></span>
+                                                        </label>  --}}
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="" value=""> Print copy of UAN card (if PF is applicable)
+                                                            <span></span>
+                                                        </label> 
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="" value=""> Offer Letter & Release Letter of Previous company
+                                                            <span></span>
+                                                        </label>     
+                                                        <label class="_cus-checkbox">
+                                                            <input type="checkbox" name="" value=""> Payslips of last three month
+                                                            <span></span>
+                                                        </label>                                    
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="_checkDiv">
+                                                <div class="_checkDiv-hdr">
+                                                    <p class="_card-title">Documents upload</p>
+                                                </div>
+                                                <div class="_checkDiv-body">
+                                                    <!-- Form Group  -->
+                                                    <div class="form-group row">
+                                                        {{-- <div class="col-md-6 _dForm-col-left">
+                                                            <input type="text" class="_form-controll" name="resume_doc_id" placeholder="doc id">
+                                                        </div> --}}
+                                                        <div class="col-md-12 _dForm-col-right">
+                                                            <input type="file" class="form-control" name="resume">
+                                                        </div>    
+                                                    </div>
+                                                    <!-- Form Group  -->
+                                                    <div class="form-group row">
+                                                        <div class="col-md-12 _dForm-col-right">
+                                                            <input type="file" class="form-control" name="addr_proff[]" multiple>
+                                                        </div>    
+                                                    </div>
+                                                    <!-- Form Group  -->
+                                                    <div class="form-group row">
+                                                        <div class="col-md-12 _dForm-col-right">
+                                                            <input type="file" class="form-control" name="pan_driving_card">
+                                                        </div>    
+                                                    </div>
+                                                    <!-- Form Group  -->
+                                                    <div class="form-group row">
+                                                        <div class="col-md-12 _dForm-col-right">
+                                                            <input type="file" class="form-control" name="aadhar_card">
+                                                        </div>    
+                                                    </div>
+                                                    <!-- Form Group  -->
+                                                    <div class="form-group row">
+                                                        <div class="col-md-12 _dForm-col-right">
+                                                            <input type="file" class="form-control" name="academic_mark_sheet[]" multiple>
+                                                        </div>    
+                                                    </div>
+                                                    <!-- Form Group  -->
+                                                    <div class="form-group row">
+                                                        <div class="col-md-12 _dForm-col-right">
+                                                            <input type="file" class="form-control" name="sbi_passbook">
+                                                        </div>    
+                                                    </div>
+                                                    <!-- Form Group  -->
+                                                    <div class="form-group row">
+                                                        <div class="col-md-12 _dForm-col-right">
+                                                            <input type="file" class="form-control" name="uan_card">
+                                                        </div>    
+                                                    </div>
+                                                    <!-- Form Group  -->
+                                                    <div class="form-group row">
+                                                        <div class="col-md-12 _dForm-col-right">
+                                                            <input type="file" class="form-control" name="offer_realese_letter[]" multiple>
+                                                        </div>    
+                                                    </div>
+                                                    <!-- Form Group  -->
+                                                    <div class="form-group row">
+                                                        <div class="col-md-12 _dForm-col-right">
+                                                            <input type="file" class="form-control" name="payslip[]" multiple>
+                                                        </div>    
+                                                    </div>
+                                                    <!-- Form Group  -->
+                                                    {{-- <div class="form-group row">
+                                                        <div class="col-md-12 _dForm-col-right">
+                                                            <input type="file" class="form-control" name="">
+                                                        </div>    
+                                                    </div> --}}
+
+                                                    
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {{-- submit button --}}
+                                    <div class="_btn-div text-left">
+                                        <button type="submit" class="btn _btn _btn-small">Submit</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- Div : Begin -->
+                                        
+                </div>
+            </div>
+        {{-- </div>  --}}
+    {{-- </main> --}}
+    <!-- End: Main -->
+
+    <!-- Footer : Begin  -->
+   
+
+    <!-- Jquery-->
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/jquery.countdown.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/wow.js"></script>
+    <script src="js/particles.min.js"></script>
+    <script src="js/custom.js"></script>
+</body>
+
+</html>
